@@ -39,14 +39,14 @@ curl -s http://localhost:8013/api/get_attlog -H "Authorization: Bearer $TOKEN" \
 | [docs/openapi.yaml](https://github.com/mazWaz/freedom-finger/blob/main/docs/openapi.yaml) | Spesifikasi OpenAPI 3.1 untuk Swagger UI atau generator klien |
 | [docs/operasional.md](https://github.com/mazWaz/freedom-finger/blob/main/docs/operasional.md) | Menjalankan server, pekerjaan sehari-hari lewat API, masalah umum, keamanan |
 | [docs/arsitektur.md](https://github.com/mazWaz/freedom-finger/blob/main/docs/arsitektur.md) | Susunan kode dan cara menambah perintah atau endpoint |
-| [docs/protokol.md](https://github.com/mazWaz/freedom-finger/blob/main/docs/protokol.md) | Spesifikasi protokol mesin (TCP 5005 dan FkWeb) |
+| [docs/protokol.md](https://github.com/mazWaz/freedom-finger/blob/main/docs/protokol.md) | Spesifikasi protokol FkWeb (mesin mode Internet) dan handshake untuk pencarian mesin |
 
 ## Kode
 
 | Folder | Isi |
 |---|---|
 | `crates/freedom-finger` | Program dan library server: menerima data mesin, API, SQLite |
-| `crates/freedom-finger-sdk` | SDK Rust: protokol TCP 5005 (Mode Lokal) dan FkWeb (Mode Internet) |
+| `crates/freedom-finger-sdk` | SDK Rust: protokol FkWeb (Mode Internet) |
 | `examples/tauri-dashboard` | Aplikasi desktop (Tauri): contoh menanam server di aplikasi Rust dan memakai API-nya |
 
 Build dari sumber butuh [rustup](https://rustup.rs): `cargo build --release` dan `cargo test --workspace`. Lisensi: MIT atau Apache-2.0, pilih salah satu.
