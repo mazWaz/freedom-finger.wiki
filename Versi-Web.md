@@ -11,7 +11,7 @@ Selain aplikasi desktop, Freedom Finger punya **versi web**. Menu dan tampilanny
 | Dipasang di | Satu komputer yang menyala di jam kerja | Komputer server yang menyala terus (24 jam) |
 | Dibuka dari | Komputer itu saja | Browser di komputer mana pun di jaringan kantor |
 | Masuk | Satu kata sandi untuk komputer itu | User dan kata sandi per orang |
-| Memasang | Unduh installer, lalu klik | Perlu teknisi: beberapa perintah di terminal |
+| Memasang | Unduh installer, lalu klik | Perlu teknisi: satu perintah Docker, atau beberapa perintah di terminal |
 | Backup | Menu **Backup**, juga otomatis setiap hari | Dilakukan teknisi (lihat [di bawah](#backup-dan-update)) |
 | Update | Otomatis | Dilakukan teknisi |
 | Absen selama komputer mati | Ditarik saat aplikasi dibuka | Tidak perlu: server menyala terus |
@@ -30,7 +30,34 @@ Versi web tersedia dalam dua pilihan dengan isi dan tampilan yang **sama persis*
 
 Pakai salah satu saja.
 
-## Memasang (untuk teknisi)
+## Pasang dengan Docker (paling ringkas)
+
+Untuk komputer server **Linux** yang sudah terpasang [Docker](https://docs.docker.com/engine/install/). Satu perintah menjalankan dua bagian sekaligus: **server Freedom Finger** (menerima absen dari mesin di port 8013) dan **halaman web** (port 3000). Tidak perlu memasang Bun, Node.js, atau program server.
+
+1. Ambil kodenya: `git clone https://github.com/mazWaz/freedom-finger`, atau unduh ZIP dari halaman GitHub.
+2. Masuk ke salah satu folder, lalu siapkan pengaturan:
+
+   ```sh
+   cd freedom-finger/examples/bun-web     # atau examples/next-web
+   cp .env.example .env
+   ```
+
+3. Buka `.env`, isi `FREEDOM_FINGER_TOKEN` dengan teks acak minimal 16 karakter, misalnya hasil perintah `openssl rand -hex 24`.
+4. Jalankan:
+
+   ```sh
+   docker compose up -d --build
+   ```
+
+5. Isi menu mesin dengan IP komputer server dan port **8013**. Isiannya tampil di `http://<IP komputer server>:8013`. Lihat juga [Menghubungkan mesin](Menghubungkan-Mesin).
+6. Buka `http://<IP komputer server>:3000` dari browser, lalu [buat user pertama](#pertama-kali-dibuka-buat-user-pertama).
+
+Keduanya hidup lagi sendiri setelah komputer dinyalakan ulang. Ukurannya kecil: server ±3,4 MB, halaman web ±41 MB (Bun) atau ±58 MB (Next.js).
+
+> [!NOTE]
+> Server di Docker memakai jaringan komputer itu, supaya mesin bisa mengirim absen ke port 8013 dan **Cari mesin** bisa memindai jaringan kantor. Ini hanya berjalan penuh di Linux. Di Docker Desktop (Mac atau Windows), pasang program server langsung (lihat langkah 1 di bawah), isi `FREEDOM_FINGER_TOKEN` dengan `FKWEB_TOKEN` dari `freedom-finger.env`, lalu jalankan halaman web saja: `docker compose up -d --build web`. Cara yang sama berlaku bila server sudah terpasang langsung.
+
+## Memasang tanpa Docker (untuk teknisi)
 
 Langkah ringkasnya di bawah. Rincian lengkap, termasuk semua pengaturan, ada di README masing-masing folder kode di atas.
 
@@ -61,9 +88,9 @@ Langkah ringkasnya di bawah. Rincian lengkap, termasuk semua pengaturan, ada di 
 > [!WARNING]
 > Versi web tidak memakai HTTPS. Pakai hanya di jaringan kantor. Bila harus dibuka dari luar kantor, pasang di balik reverse proxy dengan HTTPS (misalnya Caddy atau nginx), dan jangan membuka port 8013 maupun 3000 langsung ke internet.
 
-### Pindah dari aplikasi desktop
+## Pindah dari aplikasi desktop
 
-- **Jam kerja, nama lengkap karyawan, izin, koreksi, hari libur**: salin file `aplikasi.json` dari folder data aplikasi desktop (lihat [Pertanyaan umum](Pertanyaan-Umum)) ke folder data versi web (`DATA_DIR`, bawaannya folder `data` di folder kode) **sebelum** versi web dinyalakan. Kata sandi aplikasi desktop di file itu tidak dipakai.
+- **Jam kerja, nama lengkap karyawan, izin, koreksi, hari libur**: salin file `aplikasi.json` dari folder data aplikasi desktop (lihat [Pertanyaan umum](Pertanyaan-Umum)) ke folder data versi web (`DATA_DIR`, bawaannya folder `data` di folder kode) **sebelum** versi web dinyalakan. Kata sandi aplikasi desktop di file itu tidak dipakai. Dengan Docker: `docker compose cp aplikasi.json web:/data/aplikasi.json`, lalu `docker compose restart web`.
 - **Absen lama**: setelah mesin terhubung ke server, buka menu **Mesin** dan tekan **Tarik ulang semua log**. Absen yang masih tersimpan di mesin ditarik ke server. Lihat [Perawatan mesin](Perawatan-Mesin).
 - **Karyawan dan data jari/wajah**: tekan **Ambil data dari mesin** di menu **Karyawan**.
 
@@ -115,7 +142,13 @@ Data diambil ulang setiap menit, jadi perubahan orang lain muncul sendiri. Bila 
 
 ## Backup dan update
 
-Dilakukan teknisi di komputer server:
+Dilakukan teknisi di komputer server. Dengan Docker:
+
+- **Backup absen dan karyawan**: `docker compose exec freedom-finger /freedom-finger --data /data backup /data/backup.db`, lalu salin keluar dengan `docker compose cp freedom-finger:/data/backup.db .`. File ini berisi data jari dan wajah: simpan di tempat aman.
+- **Backup pengaturan versi web**: `docker compose cp web:/data ./backup-web`.
+- **Update**: ambil kode terbaru, lalu `docker compose up -d --build`. Untuk memperbarui server ke rilis terbaru: `docker compose build --no-cache freedom-finger`, lalu `docker compose up -d`.
+
+Tanpa Docker:
 
 - **Backup absen dan karyawan**: `freedom-finger backup FILE` (aman saat server berjalan). File ini berisi data jari dan wajah: simpan di tempat aman.
 - **Backup pengaturan versi web**: salin folder data versi web (`aplikasi.json` dan `users.json`).
