@@ -18,6 +18,7 @@ Setiap baris hari berisi:
 |---|---|
 | **Kerja** | Sakelar. Nyala = hari kerja. Mati = hari libur (tertulis **Libur**). |
 | **Jam kerja** | Jam masuk dan jam pulang hari itu. Tiap hari boleh berbeda, misalnya Jumat pulang lebih awal. |
+| **Bebas** | Centang = jam bebas: datang dan pulang kapan saja. Scan pertama = masuk, scan terakhir = pulang, berapa pun jaraknya. Tidak ada terlambat, pulang cepat, atau lembur; hari tanpa scan tetap alpa. |
 | **Lembur** | Sakelar. Nyala = lembur hari itu dihitung. |
 | **Maks. jam** | Lembur paling lama yang dihitung hari itu, dalam jam (0,5 sampai 24). Kosong (**bebas**) = tanpa batas. Hanya tampil bila **Lembur** hari itu nyala. |
 
@@ -43,7 +44,7 @@ Bagian **Aturan rekap** berlaku untuk semua jadwal:
 | Pengaturan | Nilai awal | Artinya |
 |---|---|---|
 | **Toleransi terlambat** | 15 menit | Datang sampai 15 menit setelah jam masuk masih dianggap tepat waktu. Tetapi bila lewat, **menit terlambat dihitung dari jam masuk**. Contoh: masuk 08:00, toleransi 15, scan 08:20 = terlambat 20 menit. |
-| **Scan kedua dihitung pulang bila minimal ... menit setelah masuk** | 60 menit | Scan yang lebih dekat dari ini dianggap scan ganda (misalnya karyawan menempel jari dua kali). |
+| **Scan kedua dihitung pulang bila minimal ... menit setelah masuk** | 60 menit | Scan yang lebih dekat dari ini dianggap scan ganda (misalnya karyawan menempel jari dua kali). Tidak berlaku di hari jam bebas: di sana scan terakhir selalu pulang. |
 | **Lembur dihitung mulai ... menit setelah jam pulang** | 60 menit | Lembur di bawah batas ini dihitung 0. Bila sudah lewat batas, seluruh waktu setelah jam pulang dihitung lembur. |
 
 Semua angka diisi dalam menit, 0 sampai 600.

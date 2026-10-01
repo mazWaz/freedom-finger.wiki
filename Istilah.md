@@ -19,7 +19,7 @@
 | **Reservasi IP (DHCP reservation, IP tetap)** | Pengaturan di router supaya sebuah perangkat selalu mendapat alamat IP yang sama. Penting untuk komputer yang memasang Freedom Finger. Biasanya diatur oleh admin jaringan atau teknisi. |
 | **Router** | Alat yang membagikan jaringan dan Wi-Fi di kantor. |
 | **Scan** | Satu kali karyawan menempelkan jari, wajah, kartu, atau mengetik password di mesin. |
-| **Scan ganda** | Dua scan yang terlalu berdekatan (awalnya kurang dari 60 menit). Yang kedua tidak dihitung sebagai pulang. |
+| **Scan ganda** | Dua scan yang terlalu berdekatan (awalnya kurang dari 60 menit). Yang kedua tidak dihitung sebagai pulang. Di hari jam bebas tidak ada scan ganda: scan terakhir selalu pulang. |
 | **Server IP** | Isian di menu **Jaringan** mesin: alamat IP komputer yang menerima absen. |
 | **Server Port** | Isian di menu **Jaringan** mesin: nomor port, isi **8013**. |
 | **Server Req** | Isian di menu **Jaringan** mesin. Isi **Ya**, seperti di panduan. |

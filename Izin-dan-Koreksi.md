@@ -32,7 +32,7 @@ Koreksi dipakai bila karyawan lupa scan, misalnya lupa absen pulang, atau mesin 
 Koreksi dihitung di Rekap **seperti scan biasa**, dan tampil bertanda **Manual** di Riwayat serta di Hari ini. Koreksi hanya bisa untuk hari ini atau tanggal yang sudah lewat.
 
 > [!TIP]
-> Cara lebih cepat: klik kartu karyawan di halaman **Hari ini**, atau buka rincian karyawan di **Rekap**. Tombol **Catat izin**, **Koreksi**, atau **Koreksi pulang** di sana membuka form dengan nama dan tanggal yang sudah terisi.
+> Cara lebih cepat: klik kartu karyawan di halaman **Hari ini**, klik kotak orang dan tanggalnya di **Riwayat** (tampilan Per hari), atau buka rincian karyawan di **Rekap**. Tombol **Catat izin**, **Koreksi**, atau **Koreksi pulang** di sana membuka form dengan nama dan tanggal yang sudah terisi.
 
 ## Mengubah atau menghapus
 

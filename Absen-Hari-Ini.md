@@ -66,7 +66,7 @@ Bagian **Semua scan hari ini** di bawah (klik untuk membuka) berisi daftar semua
 | **Verifikasi** | Cara absen: Jari, Wajah, Kartu, Password, atau Manual (koreksi). |
 
 > [!NOTE]
-> Tombol masuk/pulang di mesin **tidak dipakai**. Aplikasi menghitung sendiri: scan pertama hari itu = **Masuk**, scan terakhir = **Pulang** bila jaraknya minimal 60 menit (bisa diubah) dari scan pertama. Scan yang lebih dekat dianggap scan ganda. Lihat [Riwayat dan rekap](Riwayat-dan-Rekap#aturan-hitung).
+> Tombol masuk/pulang di mesin **tidak dipakai**. Aplikasi menghitung sendiri: scan pertama hari itu = **Masuk**, scan terakhir = **Pulang** bila jaraknya minimal 60 menit (bisa diubah) dari scan pertama. Scan yang lebih dekat dianggap scan ganda. Di hari jam bebas, scan terakhir selalu pulang. Lihat [Riwayat dan rekap](Riwayat-dan-Rekap#aturan-hitung).
 
 ## Pesan di atas halaman
 
