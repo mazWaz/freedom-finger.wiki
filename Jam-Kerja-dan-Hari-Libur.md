@@ -18,7 +18,7 @@ Setiap baris hari berisi:
 |---|---|
 | **Kerja** | Sakelar. Nyala = hari kerja. Mati = hari libur (tertulis **Libur**). |
 | **Jam kerja** | Jam masuk dan jam pulang hari itu. Tiap hari boleh berbeda, misalnya Jumat pulang lebih awal. |
-| **Bebas** | Centang = jam bebas: datang dan pulang kapan saja. Scan pertama = masuk, scan terakhir = pulang, berapa pun jaraknya. Tidak ada terlambat, pulang cepat, atau lembur; hari tanpa scan tetap alpa. |
+| **Bebas** | Centang = jam bebas: datang dan pulang kapan saja. Scan pertama = masuk, scan terakhir = pulang, berapa pun jaraknya. Bila hari itu hanya ada masuk, scan berikutnya dalam 24 jam (walau sudah besoknya) menjadi pulangnya. Tidak ada terlambat, pulang cepat, atau lembur; hari tanpa scan tetap alpa. |
 | **Lembur** | Sakelar. Nyala = lembur hari itu dihitung. |
 | **Maks. jam** | Lembur paling lama yang dihitung hari itu, dalam jam (0,5 sampai 24). Kosong (**bebas**) = tanpa batas. Hanya tampil bila **Lembur** hari itu nyala. |
 

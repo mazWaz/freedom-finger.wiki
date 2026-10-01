@@ -26,6 +26,8 @@ Tampilan awal (**Per hari**) berupa daftar hadir: nama karyawan ke bawah, tangga
 | Kotak abu-abu | Libur. |
 | Jam pulang merah | Pulang cepat: absen pulang sebelum jam pulang jadwal. |
 | **?** di jam pulang | Sudah lewat harinya, tetapi tidak ada absen pulang. |
+| **11:40 (+1)** di jam pulang | Jam bebas: pulang keesokan harinya. |
+| **pulang 11:40** | Jam bebas: hanya pulang dari masuk kemarin (dihitung hadir). |
 | Jam bergaris bawah | Jam itu berasal dari koreksi manual. |
 
 Arahkan kursor ke kotak untuk membaca keterangan lengkapnya. Hari ini ikut tampil, dan karyawan yang belum scan hari ini **belum** dianggap tidak masuk.
@@ -77,7 +79,7 @@ Aturan yang sama dipakai di Hari ini, Riwayat, Rekap, dan laporan Excel.
 
 1. **Tombol masuk/pulang di mesin diabaikan.** Mesin kadang mengganti tombol itu sendiri menurut jam, jadi tidak bisa diandalkan.
 2. **Scan pertama hari itu = masuk.**
-3. **Scan terakhir hari itu = pulang**, bila jaraknya minimal 60 menit dari scan pertama (bisa diubah di **Jam kerja**). Scan yang lebih dekat dianggap scan ganda. Scan di antaranya tidak dihitung. Di hari **jam bebas**, scan terakhir selalu pulang, berapa pun jaraknya.
+3. **Scan terakhir hari itu = pulang**, bila jaraknya minimal 60 menit dari scan pertama (bisa diubah di **Jam kerja**). Scan yang lebih dekat dianggap scan ganda. Scan di antaranya tidak dihitung. Di hari **jam bebas**, scan terakhir selalu pulang, berapa pun jaraknya. Bila hari itu hanya ada masuk, scan berikutnya dalam 24 jam menjadi pulangnya, walau sudah lewat tengah malam: masuk Rabu 16:50 dan scan Kamis 11:40 = pulang Kamis 11:40, jam kerjanya (18 jam 50 menit) dihitung di hari Rabu, dan Kamis dihitung hadir.
 4. **Terlambat** bila masuk lebih dari waktu toleransi (awal 15 menit) setelah jam masuk. **Menit terlambat dihitung dari jam masuk**, bukan dari akhir toleransi. Contoh: jam masuk 08:00, toleransi 15, scan 08:20 = terlambat 20 menit; scan 08:10 = tepat waktu.
 5. **Pulang cepat** bila absen pulang sebelum jam pulang jadwal, dihitung dalam menit.
 6. **Lupa pulang** bila ada absen masuk tetapi tidak ada absen pulang yang sah. Jam kerja hari itu dihitung 0.
