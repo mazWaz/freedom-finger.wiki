@@ -30,6 +30,10 @@ curl -s http://localhost:8013/api/get_attlog -H "Authorization: Bearer $TOKEN" \
   -d '{"start_date":"2026-09-29","end_date":"2026-09-29"}'
 ```
 
+## Contoh aplikasi web
+
+Dua contoh menunjukkan cara memakai API dari server lain, sekaligus menjadi [versi web](Versi-Web) siap pakai dengan login user dan kata sandi: [`examples/bun-web`](https://github.com/mazWaz/freedom-finger/tree/main/examples/bun-web) (Bun) dan [`examples/next-web`](https://github.com/mazWaz/freedom-finger/tree/main/examples/next-web) (Next.js). Isinya sama. Pada keduanya token API hanya disimpan di server web: browser memanggil server web, lalu server web meneruskan permintaan ke Freedom Finger dengan token, hanya untuk user yang sudah login. Pilih Bun bila ingin yang paling ringan tanpa langkah build, atau Next.js bila tim Anda memakai React.
+
 ## Dokumen
 
 | Dokumen | Isi |
@@ -48,5 +52,7 @@ curl -s http://localhost:8013/api/get_attlog -H "Authorization: Bearer $TOKEN" \
 | `crates/freedom-finger` | Program dan library server: menerima data mesin, API, SQLite |
 | `crates/freedom-finger-sdk` | SDK Rust: protokol FkWeb (Mode Internet) |
 | `examples/tauri-dashboard` | Aplikasi desktop (Tauri): contoh menanam server di aplikasi Rust dan memakai API-nya |
+| `examples/bun-web` | Versi web dengan server Bun dan halaman tanpa framework: contoh memakai API dari server lain, dengan login user |
+| `examples/next-web` | Versi web yang sama dengan Next.js (React): route handler, server action, dan login di Next.js |
 
 Build dari sumber butuh [rustup](https://rustup.rs): `cargo build --release` dan `cargo test --workspace`. Lisensi: MIT atau Apache-2.0, pilih salah satu.

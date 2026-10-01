@@ -35,11 +35,12 @@ Mesin absensi  --->  jaringan kantor (router / Wi-Fi)  --->  komputer dengan Fre
 > [!NOTE]
 > Satu mesin hanya bisa mengirim ke satu tujuan. Bila mesin Anda sekarang mengirim ke layanan cloud, setelah diarahkan ke Freedom Finger absen tidak lagi masuk ke layanan cloud itu.
 
-## Dua produk dalam satu proyek
+## Pilihan dalam satu proyek
 
 | Produk | Untuk siapa |
 |---|---|
-| **Aplikasi desktop** | Pengguna biasa: admin kantor dan HR. Wiki ini membahas aplikasi ini. |
+| **Aplikasi desktop** | Pengguna biasa: admin kantor dan HR. Sebagian besar wiki ini membahas aplikasi ini. |
+| **Versi web** | Kantor dengan komputer server yang menyala terus, dan beberapa orang yang membuka absensi dari browser masing-masing. Dipasang teknisi. Lihat [Versi web](Versi-Web). |
 | **Program server dan SDK** | Developer yang ingin menyambungkan mesin ke aplikasinya sendiri. Lihat [Untuk developer](Untuk-Developer). |
 
 > [!NOTE]

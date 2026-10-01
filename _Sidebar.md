@@ -3,6 +3,7 @@
 **Mulai**
 - [Apa itu Freedom Finger](Apa-itu-Freedom-Finger)
 - [Memasang aplikasi](Memasang-Aplikasi)
+- [Versi web (browser)](Versi-Web)
 - [Memulai](Memulai)
 - [Menghubungkan mesin](Menghubungkan-Mesin)
 

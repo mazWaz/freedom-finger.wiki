@@ -25,6 +25,8 @@ Baru pertama kali? Baca halaman ini berurutan:
 
 Setelah itu, aplikasi siap dipakai setiap hari.
 
+Punya komputer server yang menyala terus, dan beberapa orang perlu membuka absensi dari komputernya masing-masing? Lihat [Versi web](Versi-Web): menu yang sama, dibuka lewat browser dengan user dan kata sandi per orang.
+
 ## Semua halaman
 
 **Pakai sehari-hari**
@@ -50,7 +52,8 @@ Setelah itu, aplikasi siap dipakai setiap hari.
 
 **Untuk developer**
 
-- [Untuk developer](Untuk-Developer): program server, API, dan SDK.
+- [Versi web](Versi-Web): membuka Freedom Finger dari browser, dengan user per orang.
+- [Untuk developer](Untuk-Developer): program server, API, SDK, dan contoh aplikasi web.
 
 > [!NOTE]
 > Freedom Finger adalah proyek independen dan tidak berafiliasi dengan Fingerspot. Nama "Fingerspot" disebut hanya untuk menjelaskan mesin yang didukung.

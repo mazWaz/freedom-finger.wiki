@@ -4,6 +4,9 @@
 
 Pasang aplikasi di **satu komputer** yang akan menerima absen dari mesin. Pilih komputer yang paling sering menyala di jam kerja, misalnya komputer admin atau resepsionis.
 
+> [!TIP]
+> Ingin membuka absensi dari browser di beberapa komputer, dengan user per orang? Lihat [Versi web](Versi-Web). Versi web butuh komputer server yang menyala terus dan dipasang oleh teknisi.
+
 ## Unduh
 
 Buka halaman [rilis terbaru](https://github.com/mazWaz/freedom-finger/releases/latest), lalu unduh file sesuai komputer Anda:
